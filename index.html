@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Networks revision: notes workbook · Year 11 · Eltham College</title>
+<style>
+:root{--navy:#0A1B2E;--gold:#C89B3C;--paper:#F6F3EB;--ink:#16202c;--muted:#5b6673;--line:#d9d3c3}
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:var(--paper);line-height:1.5;font-size:17px}
+header{background:var(--navy);color:#fff;padding:12px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;position:sticky;top:0;z-index:5;border-bottom:4px solid var(--gold)}
+header .t{font-family:Georgia,serif;font-size:18px;flex:1;min-width:200px}
+header .m{font-family:Menlo,Consolas,monospace;font-size:13px;color:#e9dcc0}
+button{font:inherit;cursor:pointer;border-radius:8px;padding:9px 16px;border:0}
+.gold{background:var(--gold);color:var(--navy);font-weight:bold}
+.ghost{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+main{max-width:860px;margin:0 auto;padding:20px 16px 90px}
+h1,h2{font-family:Georgia,serif;color:var(--navy);margin:0 0 .4em}
+.e{font-family:Menlo,Consolas,monospace;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold)}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px 22px;margin-bottom:16px}
+.card h2{font-size:22px;display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.card h2 .e{color:var(--muted)}
+.card li{margin:.55em 0;line-height:2}
+.card ul{padding-left:20px;margin:.3em 0}
+input.g{font:inherit;border:0;border-bottom:2px solid var(--navy);background:#fdf3dc;padding:1px 6px;border-radius:4px 4px 0 0;color:var(--navy);font-weight:bold;max-width:100%}
+input.g:focus{outline:2px solid var(--gold)}
+input.g.f{background:#e6f4ec}
+input#nm{font:inherit;padding:7px 9px;border:2px solid var(--line);border-radius:6px;width:100%;max-width:340px}
+textarea{font:inherit;width:100%;min-height:44px;border:1px dashed var(--line);border-radius:6px;padding:6px 8px;margin-top:6px;resize:vertical}
+.how{background:#fdf3dc;border-left:5px solid var(--gold);border-radius:6px;padding:12px 16px;margin:12px 0}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:8px;border:2px solid var(--gold);display:none;z-index:9}
+.bar{position:fixed;right:16px;bottom:16px;z-index:8}
+</style>
+</head>
+<body>
+<header><div class="t">Networks revision: notes workbook</div><div class="m" id="count"></div><button class="gold" id="copyTop" type="button">Copy content</button></header>
+<main>
+<div class="card">
+  <div class="e">Year 11 · OCR J277 1.3 · Lesson 1 notes</div>
+  <h1>Definitions and key points</h1>
+  <div class="how"><b>How this works.</b> The notes are already written. Fill each gap from the slide shown in the heading. When you finish, press <b>Copy content</b> and paste into your OneNote page. Your typing is saved on this device.</div>
+  <label class="e" for="nm">Name</label><br><input id="nm" type="text" placeholder="Your full name">
+</div>
+<div id="secs"></div>
+<button class="gold" id="copyBottom" type="button">Copy content</button>
+<button class="ghost" id="clear" type="button">Clear my answers</button>
+</main>
+<div id="toast"></div>
+<script>
+(function(){
+'use strict';
+var KEY='ec-y11-rev-net-notes-v1';
+/* {n} = a gap about n characters wide. No answers are stored: students copy from the slides. */
+var S=[
+ {t:'The route out of the LAN',s:'Slide 5',p:[
+  'A <b>NIC</b> lets a device {8} to a network.',
+  'A <b>wireless access point</b> lets {9} devices join the {6} network. It is plugged into the {7} by cable.',
+  'A <b>switch</b> directs data to the right device on the LAN, using its {4} address.',
+  'A <b>router</b> forwards packets to a different {8}, using {3} addresses.',
+  'Order for a laptop on Wi-Fi: NIC → {5} → UTP cable → {7} → {7}.',
+  'The router is always {5}, because it is the only device that sends data to {16}.']},
+ {t:'Star and mesh',s:'Slide 6',p:[
+  '<b>Star:</b> every device has its own cable to a central {7}.',
+  'Star benefit: if one connection breaks, the network {12}.',
+  'Star drawback: if the switch fails, the {14}.',
+  '<b>Mesh:</b> devices are connected to {18}; there is no central {7}.',
+  'Mesh benefit: alternate routes, so no {23}.',
+  'Mesh drawback: a large number of {6} is needed.']},
+ {t:'Four terms that get swapped',s:'Slide 7',p:[
+  '<b>Hosting:</b> a {8} stored on a {11}.',
+  '<b>The cloud:</b> any remote service: {8}, software or {11}.',
+  '<b>Client-server:</b> a central server {9} services; clients {8} them.',
+  '<b>Peer-to-peer:</b> all computers are {6}; there is no {7}.',
+  'Client-server and peer-to-peer are about {6}. Star and mesh are about {7}.']},
+ {t:'How to answer "explain"',s:'Slide 9',p:[
+  'Explain = say {4} it happens (the cause), then {13} (the consequence). Join them with "so" or "because".',
+  'Model answer: the bandwidth is {6} between the devices, so there is {5} bandwidth for each device and data is transmitted more {7}.']},
+ {t:'Bandwidth',s:'Slide 10',p:[
+  '<b>Bandwidth</b> = the amount of {5} that can be transferred in a given {5}.',
+  'More bandwidth means {7} transmission, because more data is transferred per {7}.',
+  'More devices never gives you more {10}: it is {7} between them.']},
+ {t:'Addresses',s:'Slide 11',p:[
+  '<b>IPv4:</b> {2} denary numbers, each from 0 to {4}, separated by {11}. Example: {14}',
+  '<b>IPv6:</b> {2} groups of {4} digits, separated by {7}.',
+  '<b>MAC:</b> {2} pairs of hex digits. It identifies a device within a {4}.',
+  'IP addresses are used for routing {8} networks.']},
+ {t:'Protocols',s:'Slide 12',p:[
+  'A <b>protocol</b> is a set of {6} for communication.',
+  '<b>HTTP</b>: {10} &nbsp; <b>HTTPS</b>: web pages, {10} &nbsp; <b>FTP</b>: transferring {6}',
+  '<b>SMTP</b>: {8} email &nbsp; <b>POP</b>: downloads email to one device and {8} it from the server &nbsp; <b>IMAP</b>: email {6} on the server',
+  '<b>TCP</b>: splits data into {8}, checks them and reorders them &nbsp; <b>IP</b>: {11} and routing packets']},
+ {t:'Why protocols have layers',s:'Slides 12 and 22',p:[
+  'Each layer is {12} / self-contained.',
+  'One layer can be changed without {21}.',
+  'A developer can {6} on one layer.',
+  'Example: swap Wi-Fi for fibre and only the {5} layer changes.',
+  'There are no marks for {7} the layers.']}
+];
+var st={};try{st=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+var box=document.getElementById('secs'),total=0;
+S.forEach(function(sec,si){
+  var c=document.createElement('div');c.className='card';
+  var h='<h2><span>'+(si+1)+' · '+sec.t+'</span><span class="e">'+sec.s+'</span></h2><ul>';
+  sec.p.forEach(function(line,li){var gi=0;
+    h+='<li>'+line.replace(/\{(\d+)\}/g,function(_,n){var id='g'+si+'_'+li+'_'+(gi++);total++;
+      return '<input class="g" data-id="'+id+'" size="'+Math.max(3,+n+1)+'" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="gap">'})+'</li>'});
+  h+='</ul><textarea data-id="x'+si+'" placeholder="Anything else worth adding from this slide (optional)"></textarea>';
+  c.innerHTML=h;box.appendChild(c);
+});
+var fields=document.querySelectorAll('[data-id]'),nm=document.getElementById('nm');
+nm.value=st.nm||'';nm.oninput=function(){st.nm=nm.value;save()};
+function count(){var n=0;[].forEach.call(document.querySelectorAll('input.g'),function(i){var f=i.value.trim()!=='';i.classList.toggle('f',f);if(f)n++});
+  document.getElementById('count').textContent=n+' of '+total+' gaps filled'}
+[].forEach.call(fields,function(f){f.value=st[f.dataset.id]||'';f.addEventListener('input',function(){st[f.dataset.id]=f.value;save();count()})});
+count();
+function esc(t){return t.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function build(){
+  var html='<h1>Networks revision notes (OCR J277 1.3)</h1>'+(nm.value.trim()?'<p>'+esc(nm.value.trim())+'</p>':''),txt='NETWORKS REVISION NOTES (OCR J277 1.3)\n'+(nm.value.trim()?nm.value.trim()+'\n':'');
+  S.forEach(function(sec,si){
+    html+='<h2>'+(si+1)+'. '+sec.t+'</h2><ul>';txt+='\n'+(si+1)+'. '+sec.t.toUpperCase()+'\n';
+    sec.p.forEach(function(line,li){var gi=0,gj=0;
+      var v=function(k){var f=document.querySelector('[data-id="g'+si+'_'+li+'_'+k+'"]').value.trim();return f||'______'};
+      html+='<li>'+line.replace(/\{\d+\}/g,function(){return '<u><b>'+esc(v(gi++))+'</b></u>'})+'</li>';
+      txt+='- '+line.replace(/\{\d+\}/g,function(){return v(gj++)}).replace(/<[^>]+>/g,'').replace(/&nbsp;/g,' ').replace(/\s+/g,' ')+'\n'});
+    html+='</ul>';
+    var x=document.querySelector('[data-id="x'+si+'"]').value.trim();
+    if(x){html+='<p><i>'+esc(x).replace(/\n/g,'<br>')+'</i></p>';txt+='  Note: '+x+'\n'}
+  });
+  return {html:html,txt:txt};
+}
+function toast(m){var t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(function(){t.style.display='none'},3500)}
+function fallback(txt){var ta=document.createElement('textarea');ta.value=txt;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy')}catch(e){}ta.remove();return ok}
+function copy(){
+  var b=build(),done=function(){toast('Copied. Paste into your OneNote page (Ctrl+V or Cmd+V).')};
+  if(navigator.clipboard&&window.ClipboardItem){
+    navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([b.html],{type:'text/html'}),'text/plain':new Blob([b.txt],{type:'text/plain'})})]).then(done,function(){
+      (navigator.clipboard.writeText?navigator.clipboard.writeText(b.txt):Promise.reject()).then(done,function(){fallback(b.txt)?done():toast('Copy was blocked. Select the page and copy by hand.')})});
+  }else if(fallback(b.txt))done();else toast('Copy was blocked. Select the page and copy by hand.');
+}
+document.getElementById('copyTop').onclick=copy;document.getElementById('copyBottom').onclick=copy;
+var armed=false,clr=document.getElementById('clear');
+clr.onclick=function(){if(!armed){armed=true;clr.textContent='Click again to clear everything';return}st={};save();location.reload()};
+window.__build=build;
+})();
+</script>
+</body>
+</html>
